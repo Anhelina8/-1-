@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b78d6">
+<title>Мандрівка Світлика — Я досліджую світ</title>
+<style>
+:root{--ink:#263653;--blue:#5576d9;--purple:#8c68c9;--green:#29996e;--yellow:#ffd66b;--paper:#fff;--muted:#6e7890}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family: "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#dff4ff 0%,#f1eaff 48%,#fff1d9 100%);padding:18px}
+button{font:inherit}
+.app{width:min(900px,100%);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 14px}
+.brand{font-weight:900;letter-spacing:.3px;color:#465ca9;font-size:15px}
+.sound-top{border:0;background:#fff;border-radius:99px;padding:10px 14px;box-shadow:0 4px 14px #42578b18;color:#455a9c;cursor:pointer}
+.shell{background:#ffffffed;border:1px solid #ffffff;border-radius:28px;box-shadow:0 18px 55px #42578b20;overflow:hidden}
+.hero{position:relative;padding:25px 28px 20px;background:linear-gradient(110deg,#718ce7,#9a7bd4);color:white;overflow:hidden}
+.hero:after{content:"☁️　 ✨　 ☁️";position:absolute;right:18px;top:12px;font-size:27px;opacity:.8}
+.hero-row{display:flex;align-items:center;gap:17px;position:relative;z-index:1}
+.mascot{width:86px;height:86px;flex:none;border-radius:25px;background:#ffffff2b;display:grid;place-items:center;font-size:55px;box-shadow:inset 0 0 0 2px #ffffff50}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.08;margin:0 0 8px}
+.hero p{margin:0;opacity:.94;font-size:15px}
+.progress-wrap{margin-top:20px;display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.progress{height:10px;background:#ffffff55;border-radius:99px;overflow:hidden;flex:1}
+.progress-fill{height:100%;width:0;background:#ffe17e;border-radius:99px;transition:width .3s}
+.progress-label{font-size:13px;font-weight:bold;white-space:nowrap}
+.content{padding:clamp(18px,4vw,32px)}
+.scene{display:flex;align-items:center;justify-content:center;gap:10px;min-height:112px;margin-bottom:16px;padding:14px;border-radius:20px;background:linear-gradient(120deg,#f0f7ff,#fff6e9);font-size:clamp(36px,7vw,58px);text-align:center}
+.scene .bubble{font-size:14px;line-height:1.35;text-align:left;max-width:190px;background:#fff;border-radius:16px;padding:12px;color:#56627b;box-shadow:0 4px 14px #45577b12}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.topic{display:inline-block;padding:7px 12px;background:#eeeaff;color:#7055ad;border-radius:99px;font-size:13px;font-weight:800}
+.kind{font-size:12px;color:var(--muted)}
+h2{font-size:clamp(21px,4vw,29px);line-height:1.28;margin:8px 0 8px}
+.instruction{color:var(--muted);margin:0 0 16px;font-size:15px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{border:2px solid #e4e8f2;background:white;border-radius:17px;padding:15px 14px;min-height:78px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--ink);font-size:16px;line-height:1.25;transition:.15s}
+.option:hover{border-color:#9aabed;transform:translateY(-1px);background:#fafbff}
+.option.selected{border-color:var(--blue);background:#eef2ff;box-shadow:0 0 0 3px #5576d91a}
+.option.correct{border-color:#36a77b;background:#eaf8f1}
+.option.wrong{border-color:#e5a24d;background:#fff5e7}
+.option:disabled{cursor:default;opacity:1;transform:none}
+.option .emoji{font-size:30px;min-width:38px;text-align:center}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:white;flex:1;min-width:180px;box-shadow:0 5px 14px #5576d933}
+.secondary{background:#f0efff;color:#6755a6}
+.audio{background:#e9f5ff;color:#37699b}
+.feedback{margin-top:16px;border-radius:16px;padding:15px 17px;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#e9f8f0;color:#226b4d}
+.feedback.try{background:#fff5e5;color:#80591f}
+.feedback strong{display:block;font-size:17px;margin-bottom:4px}
+.support{margin-top:13px;background:#f5f3ff;border:1px dashed #c9bbed;border-radius:15px;padding:13px 15px;color:#62528e;font-size:14px;line-height:1.45;display:none}
+.support.show{display:block}
+.bottomline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-top:18px}
+.end{text-align:center;padding:20px 5px}
+.trophy{font-size:72px}
+.score{font-size:48px;font-weight:900;color:#31956e;margin:10px}
+.end h2{font-size:28px}
+.end p{line-height:1.5;color:#68738a}
+.stars{font-size:30px;letter-spacing:5px}
+.teacher-note{margin-top:17px;padding:13px 15px;border-radius:15px;background:#f4f7ff;color:#53617d;font-size:13px;line-height:1.45}
+@media(max-width:600px){body{padding:8px}.hero{padding:19px}.mascot{width:68px;height:68px;font-size:43px;border-radius:20px}.content{padding:17px}.options{grid-template-columns:1fr}.option{min-height:65px}.scene{min-height:90px}.top{margin-bottom:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">✨ ІНТЕРАКТИВНА МАНДРІВКА · 1 КЛАС</div>
+    <button class="sound-top" id="soundToggle" type="button">🔊 Озвучування: увімкнено</button>
+  </div>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-row">
+        <div class="mascot" aria-hidden="true">🧭</div>
+        <div><h1>Мандрівка зі Світликом</h1><p>Допоможи Світлику розв’язати загадки про світ навколо нас!</p></div>
+      </div>
+      <div class="progress-wrap"><div class="progress"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label" id="progressLabel">Завдання 1 із 14</div></div>
+    </header>
+    <section class="content" id="game" aria-live="polite"></section>
+  </main>
+  <div class="teacher-note">💡 <b>Підказка для дорослого:</b> якщо дитині складно, натисніть «Підказка» або «Послухати». Запитання можна повторювати. Не поспішайте — дайте дитині час подумати.</div>
+</div>
+<script>
+const tasks=[
+{topic:"Шкільні пригоди",kind:"Знайди зайве",art:"🎒📚✏️🧸",story:"Світлик збирається до школи. Що не потрібно класти до шкільного рюкзака?",q:"Знайди предмет, який зайвий у шкільному рюкзаку.",opts:[["Зошит","📒"],["Олівець","✏️"],["М'яку іграшку для сну","🧸"],["Підручник","📗"]],a:2,hint:"Цей предмет більше підходить для відпочинку та сну.",why:"Зошит, олівець і підручник потрібні для навчання. Іграшку для сну залишимо вдома."},
+{topic:"Дружба",kind:"Життєва ситуація",art:"🧒🤝🧒💛",story:"Уяви: однокласник упустив олівці, і вони розсипалися.",q:"Як найкраще вчинити?",opts:[["Допомогти зібрати олівці","🤝"],["Пройти повз","🚶"],["Забрати собі один","✏️"]],a:0,hint:"Подумай, як ти хотів би, щоб учинили з тобою.",why:"Друзі допомагають одне одному. Добрий вчинок може підтримати людину."},
+{topic:"Жива і нежива природа",kind:"Розподіли за ознакою",art:"🌳🐦🪨☀️",story:"Світлик гуляє в парку й розглядає все навколо.",q:"Що з переліченого є живою природою?",opts:[["Камінь","🪨"],["Пташка","🐦"],["Сонце","☀️"],["Хмаринка","☁️"]],a:1,hint:"Живі істоти народжуються, ростуть, дихають і потребують їжі.",why:"Пташка — жива істота. Камінь, Сонце й хмаринка належать до неживої природи."},
+{topic:"Осінь",kind:"Логічна послідовність",art:"🌳🍃🍂🟤",story:"Восени дерева змінюються.",q:"Що зазвичай відбувається з листям восени?",opts:[["На деревах виростають сніжинки","❄️"],["Листя жовтіє, червоніє й опадає","🍂"],["Листя стає цукерками","🍬"]],a:1,hint:"Пригадай, яким різнокольоровим стає осінній парк.",why:"Восени листя багатьох дерев змінює колір і опадає."},
+{topic:"Моя Батьківщина",kind:"Уважність",art:"🇺🇦💙💛🌻",story:"Світлик хоче дізнатися більше про країну, у якій ми живемо.",q:"Які кольори має Державний Прапор України?",opts:[["Червоний і білий","❤️"],["Синій і жовтий","💙💛"],["Зелений і чорний","💚"]],a:1,hint:"Подивись на прапор: угорі колір неба, унизу — колір пшениці.",why:"Прапор України має дві горизонтальні смуги: синю зверху та жовту знизу."},
+{topic:"Підприємливість і творчість",kind:"Обери потрібне",art:"🎁✂️📄🎀",story:"Світлик хоче зробити паперову листівку для друга.",q:"Що знадобиться для виготовлення листівки?",opts:[["Папір, олівці та клей","📄"],["Каструля і виделка","🍴"],["Лопата і граблі","🪏"]],a:0,hint:"Листівку можна намалювати й прикрасити.",why:"Папір, олівці та клей допоможуть створити листівку власноруч."},
+{topic:"Техніка навколо нас",kind:"Для чого потрібен предмет?",art:"📱💻📺🔌",story:"Бабуся живе далеко, але Світлик хоче з нею поговорити.",q:"Який пристрій допоможе поговорити з бабусею на відстані?",opts:[["Ліхтарик","🔦"],["Телефон","📱"],["Парасолька","☂️"]],a:1,hint:"Цей пристрій має екран і дозволяє телефонувати.",why:"Телефон допомагає людям спілкуватися, навіть коли вони далеко."},
+{topic:"Правила гри",kind:"Подумай і виріши",art:"🎲⚽🧩🎯",story:"Діти грають у настільну гру. Кожен має дотримуватися правил.",q:"Що допоможе всім грати дружно?",opts:[["Змінювати правила на свою користь","🙈"],["Не давати іншим ходити","🚫"],["Чекати своєї черги й дотримуватися правил","⏳"]],a:2,hint:"У грі кожен має отримати можливість зробити свій хід.",why:"Коли гравці чекають своєї черги й дотримуються правил, гра стає чесною та цікавою."},
+{topic:"Театр",kind:"Відгадай професію",art:"🎭🎟️🎬🌟",story:"На сцені відбувається вистава. Люди перевтілюються в казкових героїв.",q:"Хто грає ролі у виставі?",opts:[["Актори","🎭"],["Лікарі","🩺"],["Пекарі","🥖"]],a:0,hint:"Ці люди вчать слова ролі, перевтілюються в персонажів і виступають на сцені.",why:"Актори грають ролі у виставах."},
+{topic:"Одяг і погода",kind:"Зроби правильний вибір",art:"🧥🧤❄️🧣",story:"Надворі морозно, падає сніг. Світлик збирається на прогулянку.",q:"Який одяг допоможе не змерзнути?",opts:[["Футболка й шорти","🩳"],["Шапка, тепла куртка та рукавички","🧤"],["Купальник","🩱"]],a:1,hint:"У холодну погоду потрібно закрити голову, руки й тіло теплим одягом.",why:"Узимку одягаємося тепло: шапка, куртка, шарф і рукавички захищають від холоду."},
+{topic:"Вода",kind:"Досліджуй явища",art:"💧🧊☀️🌡️",story:"Світлик залишив воду в формочці в морозильнику.",q:"Що станеться з водою, коли вона добре замерзне?",opts:[["Перетвориться на лід","🧊"],["Перетвориться на пісок","🏖️"],["Зникне назавжди","💨"]],a:0,hint:"Згадай, що взимку можна побачити на калюжах у мороз.",why:"Під час замерзання вода перетворюється на лід — твердий стан води."},
+{topic:"Зимові свята",kind:"Знайди ознаку",art:"🎄⭐🎁❄️",story:"Світлик прикрашає кімнату до зимового свята.",q:"Що найчастіше прикрашають на Новий рік?",opts:[["Парасольку","☂️"],["Ялинку","🎄"],["Велосипед","🚲"]],a:1,hint:"Це вічнозелене дерево, на якому розвішують кульки та гірлянди.",why:"На Новий рік часто прикрашають ялинку іграшками та вогниками."},
+{topic:"Космос",kind:"Логічне мислення",art:"🌍🌙⭐🚀",story:"Світлик дивиться на зоряне небо й мріє про космічну подорож.",q:"На якій планеті ми живемо?",opts:[["На Марсі","🔴"],["На Місяці","🌙"],["На Землі","🌍"]],a:2,hint:"Подивись на глобус: на ньому зображена наша планета.",why:"Наша домівка в космосі — планета Земля."},
+{topic:"Безпека",kind:"Ситуація з життя",art:"🚦🚸🚗👀",story:"Світлик підійшов до дороги разом із дорослим.",q:"Що потрібно зробити перед переходом дороги?",opts:[["Вибігти якомога швидше","🏃"],["Зупинитися, подивитися на рух транспорту й переходити з дорослим у дозволеному місці","🚸"],["Гратися біля дороги","⚽"]],a:1,hint:"Дорогу переходять уважно, у безпечному місці та разом із дорослим.",why:"Перед переходом потрібно зупинитися, переконатися в безпеці й переходити дорогою лише у встановленому місці з дорослим."}
+];
+let index=0,score=0,selected=null,answered=false,soundOn=true;
+const game=document.getElementById('game'),fill=document.getElementById('progressFill'),label=document.getElementById('progressLabel');
+function speak(text){
+ if(!soundOn||!('speechSynthesis'in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang='uk-UA';u.rate=.88;u.pitch=1.05;
+ const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith('uk'));
+ if(v)u.voice=v;speechSynthesis.speak(u);
+}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+document.getElementById('soundToggle').onclick=()=>{
+ soundOn=!soundOn;document.getElementById('soundToggle').textContent=soundOn?'🔊 Озвучування: увімкнено':'🔇 Озвучування: вимкнено';
+ if(!soundOn)stopSpeak();else speak('Озвучування увімкнено.');
+};
+function render(){
+ const t=tasks[index];selected=null;answered=false;
+ fill.style.width=(index/tasks.length*100)+'%';label.textContent=`Завдання ${index+1} із ${tasks.length}`;
+ game.innerHTML=`
+ <div class="scene"><span aria-hidden="true">${t.art}</span><div class="bubble">💬 ${t.story}</div></div>
+ <div class="meta"><span class="topic">${t.topic}</span><span class="kind">${t.kind}</span></div>
+ <h2>${t.q}</h2><p class="instruction">Обери відповідь, яка, на твою думку, правильна.</p>
+ <div class="options" id="options"></div>
+ <div class="controls">
+ <button class="btn audio" id="listen">🔊 Послухати</button>
+ <button class="btn secondary" id="hint">💡 Підказка</button>
+ <button class="btn primary" id="check" disabled>Перевірити відповідь</button>
+ </div>
+ <div class="support" id="support"></div><div class="feedback" id="feedback"></div>
+ <div class="bottomline"><span>⭐ Твої бали: ${score}</span><span>Ще завдань: ${tasks.length-index-1}</span></div>`;
+ const box=document.getElementById('options');
+ t.opts.forEach((o,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='option';
+  b.innerHTML=`<span class="emoji">${o[1]}</span><span>${o[0]}</span>`;
+  b.onclick=()=>{if(answered)return;selected=i;[...box.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('check').disabled=false};
+  box.appendChild(b);
+ });
+ document.getElementById('listen').onclick=()=>speak(t.story+' Запитання. '+t.q+' Варіанти відповіді: '+t.opts.map((o,i)=>`${i+1}. ${o[0]}`).join('. '));
+ document.getElementById('hint').onclick=()=>{const s=document.getElementById('support');s.textContent='💜 Підказка від Світлика: '+t.hint;s.classList.add('show');speak('Підказка. '+t.hint)};
+ document.getElementById('check').onclick=checkAnswer;
+ if(soundOn)setTimeout(()=>speak(t.story+' '+t.q),350);
+}
+function checkAnswer(){
+ if(!answered){
+  if(selected===null)return;
+  answered=true;const t=tasks[index],ok=selected===t.a;if(ok)score++;
+  [...document.querySelectorAll('.option')].forEach((b,i)=>{b.disabled=true;if(i===t.a)b.classList.add('correct');if(i===selected&&i!==t.a)b.classList.add('wrong')});
+  const f=document.getElementById('feedback');f.className='feedback show '+(ok?'good':'try');
+  f.innerHTML=`<strong>${ok?'🎉 Чудово! Ти впорався!':'🌱 Гарна спроба! Навчаємося крок за кроком.'}</strong>${ok?'Світлик радіє твоїй уважності! ':'Не хвилюйся — помилки допомагають навчатися. '}${t.why}`;
+  const btn=document.getElementById('check');btn.textContent=index===tasks.length-1?'Побачити результат 🏆':'Наступна пригода →';
+  speak((ok?'Чудово! ':'Гарна спроба! ')+t.why);return;
+ }
+ stopSpeak();if(index===tasks.length-1)finish();else{index++;render()}
+}
+function finish(){
+ fill.style.width='100%';label.textContent='Мандрівку завершено!';
+ let title=score>=12?'Неймовірно! Ти супердослідник!':score>=9?'Чудова робота! Ти багато знаєш!':score>=6?'Гарний початок! Продовжуй досліджувати!':'Ти молодець, що спробував! Спробуй ще раз!';
+ let stars=score>=12?'⭐⭐⭐⭐⭐':score>=9?'⭐⭐⭐⭐':score>=6?'⭐⭐⭐':'⭐⭐';
+ game.innerHTML=`<div class="end"><div class="trophy">🏆</div><h2>${title}</h2><div class="score">${score} із ${tasks.length}</div><div class="stars">${stars}</div><p>Світлик дякує тобі за мандрівку! Ти дізнався багато нового про природу, людей, Україну та навколишній світ.</p><button class="btn primary" id="again">🔄 Зіграти ще раз</button></div>`;
+ document.getElementById('again').onclick=()=>{stopSpeak();index=0;score=0;render()};
+ speak(title+' Твій результат: '+score+' правильних відповідей із '+tasks.length+'.');
+}
+render();
+</script>
+</body>
+</html>
